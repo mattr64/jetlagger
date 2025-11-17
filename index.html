@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JetLagger - Timezone Meetup Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__content">
+      <h1>JetLagger</h1>
+  <p>Line up daylight hours across time zones. <br/>View waking and daylight hours.<br/></p>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="panel" aria-labelledby="destination-heading">
+      <div class="panel__heading">
+        <h2 id="destination-heading">Destination</h2>
+        <p class="panel__hint">Set the meetup location and date everyone will align on.</p>
+      </div>
+      <form id="destination-form" class="form-grid" autocomplete="off">
+        <label class="field">
+          <span class="field__label">City name</span>
+          <input id="destination-name" name="destinationName" type="text" placeholder="e.g. Hong Kong" />
+        </label>
+        <label class="field">
+          <span class="field__label">Timezone</span>
+          <input id="destination-timezone" name="destinationTimeZone" type="text" list="timezones-datalist" placeholder="e.g. Asia/Hong_Kong" required />
+          <small class="field__support" id="destination-timezone-support"></small>
+        </label>
+        <label class="field">
+          <span class="field__label">Meeting date</span>
+          <input id="destination-date" name="destinationDate" type="date" required />
+        </label>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="travelers-heading">
+      <div class="panel__heading">
+        <h2 id="travelers-heading">Travelers / Participants</h2>
+        <p class="panel__hint">Add yourself and other travelers or meeting participants.</p>
+      </div>
+      <div id="traveler-list" class="traveler-list"></div>
+      <button type="button" id="add-traveler" class="button button--ghost">Add traveler</button>
+    </section>
+
+    <section class="panel panel--wide" aria-labelledby="insights-heading">
+      <div class="panel__heading">
+  <h2 id="insights-heading">Meetup insights</h2>
+        <p class="panel__hint">Compare local clocks, daytime windows, and golden overlap hours.</p>
+      </div>
+      <div id="insights" class="insights">
+        <div class="insight-card">
+          <h3>Destination snapshot</h3>
+          <div id="destination-summary" class="insight-card__body"></div>
+        </div>
+        <div class="insight-card">
+          <h3>Travelers</h3>
+          <div id="traveler-summary" class="insight-card__body"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel--wide" aria-labelledby="timeline-heading">
+      <div class="panel__heading">
+  <h2 id="timeline-heading">Timeline</h2>
+        <p class="panel__hint">Daylight, night, and overlap mapped to the destination clock.</p>
+      </div>
+      <div id="timeline" class="timeline" role="table" aria-label="Timeline of hours"></div>
+      <div id="timeline-legend" class="timeline-legend" aria-hidden="true">
+        <span class="legend-item"><span class="legend-swatch legend-swatch--day"></span>Daylight</span>
+        <span class="legend-item"><span class="legend-swatch legend-swatch--night"></span>Night</span>
+  <span class="legend-item"><span class="legend-swatch legend-swatch--overlap"></span>Shared daylight</span>
+      </div>
+    </section>
+  </main>
+
+  <datalist id="timezones-datalist"></datalist>
+
+  <template id="traveler-template">
+    <article class="traveler-card">
+      <div class="traveler-card__fields">
+        <label class="field">
+          <span class="field__label">Name</span>
+          <input type="text" name="travelerName" placeholder="e.g. London crew" />
+        </label>
+        <label class="field">
+          <span class="field__label">Timezone</span>
+          <input type="text" name="travelerTimeZone" list="timezones-datalist" placeholder="e.g. Europe/London" required />
+          <small class="field__support"></small>
+        </label>
+      </div>
+      <button type="button" class="button button--icon" data-action="remove" aria-label="Remove traveler">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </article>
+  </template>
+</body>
+</html>
